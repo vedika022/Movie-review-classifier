@@ -9,16 +9,17 @@ cd "$PROJECT_ROOT"
 export PYTHONPATH="$PROJECT_ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
 
 echo "==> Downloading/assembling the raw dataset"
-# py -3.14 src/sentiment/data/download.py
+# python3 src/sentiment/data/download.py
 
 echo "==> Preprocessing the dataset"
-py -3.14 src/sentiment/data/clean.py
+# python3 src/sentiment/data/clean.py
 
 echo "==> Training the sentiment model"
-py -3.14 - <<'PY'
+python3 - <<'PY'
 from pathlib import Path
 import joblib
 import pandas as pd
+from tqdm.auto import tqdm
 
 from sentiment.data.split import split_data
 from sentiment.evaluation.evaluate import evaluate_model
@@ -31,15 +32,28 @@ model_path = project_root / "models" / "movie_review_model.joblib"
 if not cleaned_data.exists():
     raise FileNotFoundError(f"Cleaned dataset not found: {cleaned_data}")
 
-df = pd.read_csv(cleaned_data)
-X_train, X_test, y_train, y_test = split_data(df)
+with tqdm(total=5, desc="Pipeline", unit="step") as progress:
+    progress.set_description("Loading cleaned data")
+    df = pd.read_csv(cleaned_data)
+    progress.update(1)
 
-model = train(X_train, y_train)
-evaluate_model(model, X_test, y_test)
+    progress.set_description("Splitting data")
+    X_train, X_test, y_train, y_test = split_data(df)
+    progress.update(1)
 
-model_path.parent.mkdir(parents=True, exist_ok=True)
-joblib.dump(model, model_path)
-print(f"Saved model to {model_path}")
+    progress.set_description("Training and tuning model")
+    model = train(X_train, y_train)
+    progress.update(1)
+
+    progress.set_description("Evaluating model")
+    evaluate_model(model, X_test, y_test)
+    progress.update(1)
+
+    progress.set_description("Saving model")
+    model_path.parent.mkdir(parents=True, exist_ok=True)
+    joblib.dump(model, model_path)
+    print(f"Saved model to {model_path}")
+    progress.update(1)
 PY
 
 echo "==> Pipeline complete"

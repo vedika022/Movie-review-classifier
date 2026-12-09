@@ -12,10 +12,10 @@ def tokenizer_porter(text):
     return [porter.stem(word) for word in text.split()]
 
 
-try:
-    stop = stopwords.words("english")
-except LookupError:
-    download("stopwords", quiet=True)
-    stop = stopwords.words("english")
+# try:
+#     stop = stopwords.words("english")
+# except LookupError:
+#     download("stopwords", quiet=True)
+#     stop = stopwords.words("english")
 
-stemmed_stop = [porter.stem(word) for word in stop]
+# stemmed_stop = [porter.stem(word) for word in stop]
