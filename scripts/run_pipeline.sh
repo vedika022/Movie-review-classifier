@@ -15,7 +15,9 @@ echo "==> Preprocessing the dataset"
 # python3 src/sentiment/data/clean.py
 
 echo "==> Training the sentiment model"
-python3 - <<'PY'
+# python3 - <<'PY'      #for mac
+py -3.14 - <<'PY'       #for windows
+
 from pathlib import Path
 import joblib
 import pandas as pd
@@ -57,4 +59,3 @@ with tqdm(total=5, desc="Pipeline", unit="step") as progress:
 PY
 
 echo "==> Pipeline complete"
-
