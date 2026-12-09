@@ -28,4 +28,4 @@ df = df.reindex(np.random.permutation(df.index))
 # re-arranges indexes with a random permutation of current index
 
 df.to_csv('data\\interim\\movie_data.csv', encoding='utf-8')
-print(df.head(3))
+# print(df.head(3))
