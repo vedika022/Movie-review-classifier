@@ -15,8 +15,8 @@ echo "==> Preprocessing the dataset"
 # python3 src/sentiment/data/clean.py
 
 echo "==> Training the sentiment model"
-# python3 - <<'PY'      #for mac
-py -3.14 - <<'PY'       #for windows
+python3 - <<'PY'      #for mac
+# py -3.14 - <<'PY'       #for windows
 
 from pathlib import Path
 import joblib
@@ -29,7 +29,7 @@ from sentiment.training.train import train
 
 project_root = Path.cwd()
 cleaned_data = project_root / "data" / "cleaned" / "movie_data_cleaned.csv"
-model_path = project_root / "models" / "movie_review_model.joblib"
+model_path = project_root / "models" / "movie_review_model_basic.joblib"
 
 if not cleaned_data.exists():
     raise FileNotFoundError(f"Cleaned dataset not found: {cleaned_data}")
