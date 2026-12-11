@@ -4,11 +4,12 @@ from nltk import download
 
 porter = PorterStemmer()
 
-def tokenizer(text):
+def tokenizer(text) :
     return text.split()
 
 
-def tokenizer_porter(text):
+def tokenizer_porter(text) :
+    porter = PorterStemmer()
     return [porter.stem(word) for word in text.split()]
 
 

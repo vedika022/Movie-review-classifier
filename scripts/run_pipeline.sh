@@ -9,13 +9,13 @@ cd "$PROJECT_ROOT"
 export PYTHONPATH="$PROJECT_ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
 
 echo "==> Downloading/assembling the raw dataset"
-# python3 src/sentiment/data/download.py
+python3 src/sentiment/data/download.py
 
 echo "==> Preprocessing the dataset"
-# python3 src/sentiment/data/clean.py
+python3 src/sentiment/data/clean.py
 
 echo "==> Training the sentiment model"
-python3 - <<'PY'      #for mac
+python3 - <<'PY'          #for mac
 # py -3.14 - <<'PY'       #for windows
 
 from pathlib import Path
