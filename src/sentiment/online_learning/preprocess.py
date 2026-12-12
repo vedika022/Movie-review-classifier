@@ -1,8 +1,8 @@
 from sklearn.feature_extraction.text import HashingVectorizer
 
 import re
-from nltk.corpus import stopwords
-from nltk import download
+# from nltk.corpus import stopwords
+# from nltk import download
 
 def tokenizer(text):
     text = re.sub(r'<[^>]*>', '', text)     # removed html markup 

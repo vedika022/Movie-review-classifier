@@ -24,7 +24,7 @@ def split(path):
         # # Save separate datasets
         # train_df.to_csv("data/train.csv", index=False)
         # val_df.to_csv("data/validation.csv", index=False)
-        # test_df.to_csv("data/test.csv", index=False)
+        test_df.to_csv("data/processed/test.csv", index=False)
 
         print("Dataset splitting completed!")
         print("Training:", len(train_df))
@@ -33,4 +33,4 @@ def split(path):
 
         return train_df, val_df, test_df
 
-# split('data\\cleaned\\movie_data_cleaned.csv')
+split('data\\cleaned\\movie_data_cleaned.csv')
