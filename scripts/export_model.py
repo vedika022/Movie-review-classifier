@@ -2,6 +2,8 @@ import argparse
 import json
 from pathlib import Path
 
+# to be understood
+
 def parse_args():
     parser = argparse.ArgumentParser(
         description="Export a trained movie-review sentiment model to ONNX."
