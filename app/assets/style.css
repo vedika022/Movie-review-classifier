@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:wght@400;500;600&display=swap');
+
+/* ---------- Base ---------- */
+html, body, .stApp, .stApp p, .stApp label, .stApp textarea,
+.stApp button, .stApp summary, .stApp li,
+.hero div.hero-sub, .result div.result-sub, .meter-labels, .note,
+.stApp div[data-testid="stCaptionContainer"] {
+  font-family: 'DM Sans', sans-serif;
+}
+span[data-testid="stIconMaterial"] { font-family: 'Material Symbols Rounded' !important; }
+
+.stApp {
+  background-color: $mist;
+  background-image: url("$flowers");
+  background-size: 480px 480px;
+  background-attachment: fixed;
+}
+header[data-testid="stHeader"] { background: transparent; }
+#MainMenu, footer { visibility: hidden; }
+
+.block-container {
+  max-width: 760px;
+  margin-top: 3rem;
+  margin-bottom: 2rem;
+  padding: 2rem 2rem 2.4rem;
+  background: rgba(246, 241, 250, 0.95);
+  border-radius: 28px;
+  box-shadow: 0 18px 50px rgba(30, 15, 54, 0.14);
+}
+@media (max-width: 640px) {
+  .block-container { margin-top: 2.5rem; padding: 1.25rem 1.1rem 1.8rem; border-radius: 20px; }
+  .hero div.hero-title { font-size: 2rem; }
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  background: linear-gradient(135deg, $plum_900 0%, $plum_800 55%, $plum_700 100%);
+  border-radius: 20px;
+  padding: 2.1rem 2rem 1.9rem;
+  margin-bottom: 1.6rem;
+  box-shadow: 0 10px 26px rgba(30, 15, 54, 0.3);
+}
+.hero div.hero-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 700; font-size: 2.4rem; line-height: 1.1;
+  color: #FFFFFF; margin: 0 0 .55rem;
+}
+.hero div.hero-sub { color: #D9CCEA; font-size: 1.05rem; margin: 0; max-width: 34rem; }
+
+/* ---------- Text area ---------- */
+div[data-testid="stTextAreaRootElement"] {
+  background: $white;
+  border: 1.5px solid $lilac_300;
+  border-radius: 16px;
+  overflow: hidden;
+}
+div[data-testid="stTextAreaRootElement"],
+div[data-testid="stTextAreaRootElement"] > div,
+div[data-baseweb="base-input"],
+div[data-testid="stTextAreaRootElement"] textarea { background: $white !important; }
+div[data-testid="stTextAreaRootElement"] > div,
+div[data-testid="stTextAreaRootElement"] textarea { border-radius: 14px; border: none; }
+div[data-testid="stTextAreaRootElement"]:focus-within {
+  border-color: $plum_600;
+  box-shadow: 0 0 0 3px rgba(91, 46, 145, 0.16);
+}
+div[data-testid="stTextAreaRootElement"] textarea { color: $ink; font-size: 1rem; }
+div[data-testid="stTextAreaRootElement"] textarea::placeholder { color: $muted_text; opacity: .8; }
+.stTextArea label p { color: $plum_800; font-weight: 600; }
+.stApp div[data-testid="stCaptionContainer"],
+.stApp div[data-testid="stCaptionContainer"] p { color: $muted_text; opacity: 1; }
+
+/* ---------- Buttons ---------- */
+.stButton button[kind="primary"],
+.stButton button[data-testid="stBaseButton-primary"] {
+  background: linear-gradient(135deg, $plum_700, $plum_600);
+  color: #FFFFFF; border: none; border-radius: 14px;
+  padding: .6rem 1rem; font-weight: 600;
+  transition: box-shadow .15s ease, transform .15s ease;
+}
+.stButton button[kind="primary"]:hover,
+.stButton button[data-testid="stBaseButton-primary"]:hover {
+  box-shadow: 0 8px 18px rgba(46, 22, 80, 0.32);
+  transform: translateY(-1px); color: #FFFFFF;
+}
+.stButton button[kind="primary"] p,
+.stButton button[data-testid="stBaseButton-primary"] p { color: #FFFFFF; }
+
+.stButton button[kind="secondary"],
+.stButton button[data-testid="stBaseButton-secondary"] {
+  background: $white; color: $plum_700;
+  border: 1.5px solid $lilac_300; border-radius: 14px; font-weight: 500;
+}
+.stButton button[kind="secondary"]:hover,
+.stButton button[data-testid="stBaseButton-secondary"]:hover {
+  background: $lilac_100; border-color: $orchid; color: $plum_800;
+}
+.stButton button[kind="secondary"] p,
+.stButton button[data-testid="stBaseButton-secondary"] p { color: inherit; }
+
+/* ---------- Result card ---------- */
+.result { border-radius: 20px; padding: 1.5rem 1.7rem 1.4rem; margin-top: 1.4rem; }
+.result.pos { background: $white; border: 1.5px solid $lilac_300; }
+.result.neg {
+  background: linear-gradient(135deg, $plum_800, $plum_700);
+  border: 1.5px solid $plum_700;
+}
+.result div.result-label {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 700; font-size: 2.05rem; line-height: 1.1; margin: 0;
+}
+.result.pos div.result-label { color: $plum_700; }
+.result.neg div.result-label { color: #FFFFFF; }
+.result div.result-sub { margin: .35rem 0 1.3rem; font-size: 1rem; }
+.result.pos div.result-sub { color: $muted_text; }
+.result.neg div.result-sub { color: #DCCFEB; }
+
+/* Meter */
+.meter {
+  position: relative; height: 12px; border-radius: 999px;
+  background: linear-gradient(90deg, $plum_600 0%, $orchid 55%, $mauve 100%);
+}
+.meter .dot {
+  position: absolute; top: 50%; width: 24px; height: 24px;
+  transform: translate(-50%, -50%); background: #FFFFFF;
+  border: 4px solid $plum_800; border-radius: 50%;
+  box-shadow: 0 3px 10px rgba(30, 15, 54, 0.4);
+}
+.meter-labels {
+  display: flex; justify-content: space-between;
+  margin-top: .6rem; font-size: .88rem; font-weight: 500;
+}
+.result.neg .meter .dot { border-color: $plum_600; }
+.result.pos .meter-labels { color: $muted_text; }
+.result.neg .meter-labels { color: #CDBFE0; }
+
+/* ---------- Notes and expander ---------- */
+.note {
+  background: $white; border: 1.5px dashed $lilac_300; color: $plum_800;
+  border-radius: 14px; padding: .8rem 1rem; margin-top: 1rem; font-size: .95rem;
+}
+div[data-testid="stExpander"] {
+  border: 1.5px solid $lilac_300; border-radius: 16px;
+  background: $white; margin-top: 2rem;
+}
+div[data-testid="stExpander"] summary { background: $lilac_100; border-radius: 14px; }
+div[data-testid="stExpander"] summary p { color: $plum_800; font-weight: 600; }
+div[data-testid="stExpander"] summary span[data-testid="stIconMaterial"],
+div[data-testid="stExpander"] summary svg { color: $plum_800; }
+.about-text { color: $ink; font-size: .98rem; line-height: 1.65; padding: .2rem .1rem; }
+hr { border-color: $lilac_200; }
+.about-text, .about-text * { font-family: 'DM Sans', sans-serif; }

@@ -33,4 +33,4 @@ def split(path):
 
         return train_df, val_df, test_df
 
-split('data\\cleaned\\movie_data_cleaned.csv')
+# split('data\\cleaned\\movie_data_cleaned.csv')

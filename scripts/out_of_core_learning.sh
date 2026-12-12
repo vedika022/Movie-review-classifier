@@ -1,4 +1,3 @@
-
 #!/usr/bin/env bash
 
 set -euo pipefail
@@ -8,16 +7,16 @@ cd "$PROJECT_ROOT"
 
 export PYTHONPATH="$PROJECT_ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
 
-
 echo "==> Downloading/assembling the raw dataset"
 py -3.14 src/sentiment/data/download.py
 
 echo "==> Training the sentiment model"
-py -3.14 - <<'PY' 
+py -3.14 - <<'PY'
+import time
+from contextlib import contextmanager
 from pathlib import Path
+
 import joblib
-import pandas as pd
-from tqdm.auto import tqdm
 
 from sentiment.online_learning.train import train
 from sentiment.online_learning.data import stream_docs
@@ -29,32 +28,36 @@ project_root = Path.cwd()
 cleaned_data = project_root / "data" / "cleaned" / "movie_data_cleaned.csv"
 model_path = project_root / "models" / "movie_review_model_new_02.joblib"
 
-with tqdm(total=5, desc="Pipeline", unit="step") as progress:
+TOTAL_STEPS = 4
 
-    progress.set_description("Splitting data")
+
+@contextmanager
+def step(number, title):
+    print(f"\n[{number}/{TOTAL_STEPS}] {title}", flush=True)
+    start = time.perf_counter()
+    yield
+    print(f"    done in {time.perf_counter() - start:.1f}s", flush=True)
+
+
+pipeline_start = time.perf_counter()
+
+with step(1, "Splitting data"):
     train_df, val_df, test_df = split(cleaned_data)
-    progress.update(1)
-
-    progress.set_description("Getting document stream")
     train_stream = stream_docs(train_df)
     test_stream = stream_docs(test_df)
-    progress.update(1)
 
-    progress.set_description("Traning and Tuning the Algorithm")
-    model = train(train_stream, val_df)
-    model = build_pipeline(model)
-    progress.update(1)
+with step(2, "Training (online learning)"):
+    model = build_pipeline(train(train_stream, val_df))
 
-    progress.set_description("Evaluating model")
+with step(3, "Evaluating on the test set"):
     evaluate(model, test_stream)
-    progress.update(1)
 
-    progress.set_description("Saving model")
+with step(4, "Saving model"):
     model_path.parent.mkdir(parents=True, exist_ok=True)
     joblib.dump(model, model_path)
-    print(f"Saved model to {model_path}")
-    progress.update(1)
+    print(f"    saved to {model_path}")
 
+print(f"\nTotal time: {time.perf_counter() - pipeline_start:.1f}s")
 PY
 
 echo "==> Pipeline complete"
