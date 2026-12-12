@@ -21,7 +21,7 @@ from tqdm.auto import tqdm
 
 from sentiment.online_learning.train import train
 from sentiment.online_learning.data import stream_docs
-from sentiment.online_learning.test import evaluate
+from sentiment.online_learning.evaluate import evaluate
 from sentiment.online_learning.split import split
 
 project_root = Path.cwd()
