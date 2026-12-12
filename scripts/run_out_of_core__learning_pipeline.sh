@@ -23,10 +23,11 @@ from sentiment.online_learning.train import train
 from sentiment.online_learning.data import stream_docs
 from sentiment.online_learning.evaluate import evaluate
 from sentiment.online_learning.split import split
+from sentiment.online_learning.pipeline import build_pipeline
 
 project_root = Path.cwd()
 cleaned_data = project_root / "data" / "cleaned" / "movie_data_cleaned.csv"
-model_path = project_root / "models" / "movie_review_model_with_online_learning_01.joblib"
+model_path = project_root / "models" / "movie_review_model_new_02.joblib"
 
 with tqdm(total=5, desc="Pipeline", unit="step") as progress:
 
@@ -41,6 +42,7 @@ with tqdm(total=5, desc="Pipeline", unit="step") as progress:
 
     progress.set_description("Traning and Tuning the Algorithm")
     model = train(train_stream, val_df)
+    model = build_pipeline(model)
     progress.update(1)
 
     progress.set_description("Evaluating model")
