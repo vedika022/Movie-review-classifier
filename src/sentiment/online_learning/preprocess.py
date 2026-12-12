@@ -9,13 +9,13 @@ def tokenizer(text):
     emoticons = re.findall( r'(?::|;|=)(?:-)?(?:\)|\(|D|P)', text)  # find emoticons :( :)
     text = (re.sub(r'[\W]+', ' ', text.lower()) + 
         ' '.join(emoticons).replace('-', ''))   
-    try:
-        stop = stopwords.words("english")
-    except LookupError:
-        download("stopwords", quiet=True)
-        stop = stopwords.words("english")
+    # try:
+    #     stop = stopwords.words("english")
+    # except LookupError:
+    #     download("stopwords", quiet=True)
+    #     stop = stopwords.words("english")
 
-    tokenized = [w for w in text.split() if w not in stop]
+    tokenized = [w for w in text.split() ]  # if w not in stop
     return tokenized
 
 

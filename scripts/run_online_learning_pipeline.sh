@@ -22,27 +22,29 @@ from tqdm.auto import tqdm
 from sentiment.online_learning.train import train
 from sentiment.online_learning.data import stream_docs
 from sentiment.online_learning.test import evaluate
+from sentiment.online_learning.split import split
 
 project_root = Path.cwd()
 cleaned_data = project_root / "data" / "cleaned" / "movie_data_cleaned.csv"
 model_path = project_root / "models" / "movie_review_model_with_online_learning_01.joblib"
 
-with tqdm(total=4, desc="Pipeline", unit="step") as progress:
+with tqdm(total=5, desc="Pipeline", unit="step") as progress:
+
+    progress.set_description("Splitting data")
+    train_df, val_df, test_df = split(cleaned_data)
+    progress.update(1)
 
     progress.set_description("Getting document stream")
-    doc_stream = stream_docs(path= cleaned_data)
+    train_stream = stream_docs(train_df)
+    test_stream = stream_docs(test_df)
     progress.update(1)
 
-    progress.set_description("Traning the Algorithm")
-    model = train(doc_stream)
+    progress.set_description("Traning and Tuning the Algorithm")
+    model = train(train_stream, val_df)
     progress.update(1)
-
-    # progress.set_description("Training and tuning model")
-    # model = train(X_train, y_train)
-    # progress.update(1)
 
     progress.set_description("Evaluating model")
-    evaluate(model, doc_stream)
+    evaluate(model, test_stream)
     progress.update(1)
 
     progress.set_description("Saving model")

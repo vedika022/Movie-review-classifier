@@ -1,11 +1,15 @@
 
 
-def stream_docs(path):
-    with open(path, 'r', encoding='utf-8') as csv:
-        next(csv)  # skip header
-        for line in csv:
-            text, label = line[:-3], int(line[-2])
-            yield text, label
+# def stream_docs(path):
+#     with open(path, 'r', encoding='utf-8') as csv:
+#         next(csv)  # skip header
+#         for line in csv:
+#             text, label = line[:-3], int(line[-2])
+#             yield text, label
+
+def stream_docs(df):
+    for text, label in zip(df["review"], df["sentiment"]):
+        yield text, label
 
 def get_minibatch(doc_stream, size):
     docs, y = [], []
